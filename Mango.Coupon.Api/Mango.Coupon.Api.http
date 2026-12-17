@@ -1,0 +1,11 @@
+@Mango.Coupon.Api_HostAddress = http://localhost:5039
+
+GET {{Mango.Coupon.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Mango.Coupon.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

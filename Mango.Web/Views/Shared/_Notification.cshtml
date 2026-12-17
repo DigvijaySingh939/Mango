@@ -1,0 +1,31 @@
+﻿@{
+    var successMessage = TempData["success"]?.ToString();
+    var errorMessage = TempData["error"]?.ToString();
+}
+
+@if (!string.IsNullOrEmpty(successMessage) || !string.IsNullOrEmpty(errorMessage))
+{
+    <script>
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            positionClass: "toast-top-right",
+            preventDuplicates: true,
+            timeOut: 4000,
+            extendedTimeOut: 1500,
+            showEasing: "swing",
+            hideEasing: "linear",
+            showMethod: "fadeIn",
+            hideMethod: "fadeOut"
+        };
+
+        @if (!string.IsNullOrEmpty(successMessage))
+        {
+            <text>toastr.success(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(successMessage)));</text>
+        }
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <text>toastr.error(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(errorMessage)));</text>
+        }
+    </script>
+}
