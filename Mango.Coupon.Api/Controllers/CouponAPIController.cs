@@ -29,7 +29,7 @@ public class CouponAPIController : ControllerBase
 
     // GET: api/Coupon
     [HttpGet]
-    public async Task<ActionResult<ResponseDto>> GetCoupons()
+    public async Task<ActionResult<ResponseDto>> GetAllCoupons()
     {
         try
         {
