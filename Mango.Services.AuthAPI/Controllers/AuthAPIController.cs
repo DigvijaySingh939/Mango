@@ -1,11 +1,11 @@
-﻿using Mango.Services.AuthAPI.Models;
-using Mango.Services.AuthAPI.Service;
-using Mango.Services.AuthAPI.Service.IService;
+﻿using Mango.AuthAPI.Models;
+using Mango.AuthAPI.Service;
+using Mango.AuthAPI.Service.IService;
 using Mango.Services.Shared.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Mango.Services.AuthAPI.Controllers
+namespace Mango.AuthAPI.Controllers
 {
     [Route("api/auth")]
     [ApiController]    

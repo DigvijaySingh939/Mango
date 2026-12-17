@@ -1,11 +1,11 @@
-@Mango.Services.AuthAPI_HostAddress = http://localhost:5062
+@Mango.AuthAPI_HostAddress = http://localhost:5062
 
-GET {{Mango.Services.AuthAPI_HostAddress}}/openapi/v1.json
+GET {{Mango.AuthAPI_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{Mango.Services.AuthAPI_HostAddress}}/weatherforecast/
+GET {{Mango.AuthAPI_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
