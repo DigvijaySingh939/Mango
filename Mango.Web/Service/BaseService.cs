@@ -1,4 +1,5 @@
 ﻿using System.Net.Http.Json;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 using System.Text.Json;
 using Mango.Web.Models;
@@ -38,12 +39,18 @@ public class BaseService: IBaseService
                 }
             }
 
-
-
-            if(requestDto.Data != null)
+            if (requestDto.ContentType == SD.ContentType.MultipartFromData)
+            {
+                if (requestDto.Data != null)
+                {
+                    message.Content = BuildMultiPartContent(requestDto.Data);
+                }
+            }
+            else if (requestDto.Data != null)
             {
                 message.Content = new StringContent(JsonSerializer.Serialize(requestDto.Data), Encoding.UTF8, "application/json");
             }
+                    
 
             message.Method = requestDto.ApiType switch
             {
@@ -88,4 +95,29 @@ public class BaseService: IBaseService
             };
         }
     }
+
+    private static MultipartFormDataContent BuildMultiPartContent(object data)
+    {
+        var form = new MultipartFormDataContent();
+        foreach (var property in data.GetType().GetProperties())
+        {
+            var value = property.GetValue(data);
+            if(value != null)
+            {
+                if(value is IFormFile file)
+                {
+                    var fileContent = new StreamContent(file.OpenReadStream());
+                    fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+                    form.Add(fileContent, property.Name, file.FileName);
+                }
+                else
+                {
+                    form.Add(new StringContent(value.ToString()?? string.Empty), property.Name);
+                }
+            }
+        }
+
+        return form;
+    }
+
 }

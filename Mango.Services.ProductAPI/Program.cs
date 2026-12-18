@@ -20,7 +20,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddAutoMapper(o =>
 {
-    o.CreateMap<ProductDto, Product>().ReverseMap();
+    o.CreateMap<ProductDto, Product>().ReverseMap().ForMember(dest=> dest.Image, opt=> opt.Ignore());
 });
 
 //var jwtOptions = builder.Configuration.GetSection("ApiSettings:JwtOptions");
@@ -38,6 +38,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 
