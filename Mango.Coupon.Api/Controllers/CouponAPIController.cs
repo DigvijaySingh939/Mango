@@ -1,16 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Mango.CouponAPI.Models;
-using Mango.CouponAPI.Data;
+using Mango.ShoppingCartAPI.Models;
+using Mango.ShoppingCartAPI.Data;
 using Mango.Services.Shared.Models;
 using AutoMapper;
 using System.Runtime.InteropServices.Marshalling;
-using Mango.CouponAPI.Models.Dto;
+using Mango.ShoppingCartAPI.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 
 [Route("api/coupons")]
 [ApiController]
-[Authorize(Roles ="ADMIN")]
+//[Authorize(Roles ="ADMIN")]
 public class CouponAPIController : ControllerBase
 {
     private readonly ApplicationDbContext _db;

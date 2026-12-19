@@ -24,16 +24,18 @@ namespace Mango.Web.Controllers
 
 
         [HttpGet]
-        public IActionResult Login()
+        public IActionResult Login(string? returnUrl=null)
         {
+            ViewData["ReturnUrl"] = returnUrl;
             LoginRequestDto loginRequestDto = new();
 
             return View(loginRequestDto);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Login(LoginRequestDto obj)
+        public async Task<IActionResult> Login(LoginRequestDto obj, string? returnUrl=null )
         {
+            ViewData["ReturnUrl"] = returnUrl;
             ResponseDto? responseDto = await _authService.LoginAsync(obj);         
 
             if (responseDto != null && responseDto.IsSuccess)
@@ -41,6 +43,12 @@ namespace Mango.Web.Controllers
                 LoginResponseDto? loginResponseDto = responseDto.GetResult<LoginResponseDto>();
                 await SignInUser(loginResponseDto!);
                 _tokenService.SetToken(loginResponseDto!.Token);
+
+                if(!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                {
+                    return LocalRedirect(returnUrl);
+                }
+
                 return RedirectToAction("Index", "Home");
             }
             else
@@ -50,23 +58,24 @@ namespace Mango.Web.Controllers
             } 
         }
 
-
         [HttpGet]
-        public IActionResult Register()
+        public IActionResult Register(string? returnUrl=null)
         {
+            ViewData["ReturnUrl"] = returnUrl;
             RegistrationRequestDto registrationRequestDto = new();
             return View(registrationRequestDto);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Register(RegistrationRequestDto obj)
+        public async Task<IActionResult> Register(RegistrationRequestDto obj, string? returnUrl=null)
         {
+            ViewData["ReturnUrl"] = returnUrl;
             ResponseDto? responseDto = await _authService.RegisterAsync(obj);
 
             if (responseDto != null && responseDto.IsSuccess)
             {
                 TempData["success"] = "Registration Successful";
-                return RedirectToAction(nameof(Login));
+                return RedirectToAction(nameof(Login), new { returnUrl });
             }
             else
             {
@@ -74,9 +83,6 @@ namespace Mango.Web.Controllers
                 return View(obj);
             }
         }
-
-
-
 
         [HttpGet]
         public async Task<IActionResult> Logout()
@@ -86,6 +92,11 @@ namespace Mango.Web.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
 
         private async Task SignInUser(LoginResponseDto model)
         {

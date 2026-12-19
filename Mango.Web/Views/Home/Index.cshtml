@@ -53,14 +53,14 @@
                     <h5 class="menu-card-title">@product.Name</h5>
                     <p class="menu-card-desc">@Html.Raw(product.Description)</p>
                 <div class="d-flex gap-2 mt-auto">
-                        <a asp-action="" Details" asp-route-productId="@product.ProductId"
+                        <a asp-action="Details" asp-route-productId="@product.ProductId"
                        class="btn btn-outline-secondary flex-shrink-0"
                        title="View Details">
                         <i class="bi bi-eye"></i>
                     </a>
                     <button type="button"
                             class="btn btn-gold w-100 btn-add-to-cart"
-                            data-product-id="1">
+                            data-product-id="@product.ProductId">
                         <i class="bi bi-bag-plus me-1"></i>Add to Cart
                     </button>
                 </div>
@@ -128,8 +128,14 @@
         btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Adding…';
 
         try {
-            // TODO: dummy call for now, replace with real fetch to AddToCart
-            const data = { success: true, message: 'Added to cart' };
+            const response = await fetch('@Url.Action("AddToCart", "Home")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(productId)
+            });
+            const data = await response.json();
 
             if (data.success) {
                 toastr.success(data.message);

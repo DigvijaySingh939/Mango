@@ -1,6 +1,6 @@
-using Mango.CouponAPI.Data;
-using Mango.CouponAPI.Models;
-using Mango.CouponAPI.Models.Dto;
+using Mango.ShoppingCartAPI.Data;
+using Mango.ShoppingCartAPI.Models;
+using Mango.ShoppingCartAPI.Models.Dto;
 using Mango.Services.Shared.Extensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;

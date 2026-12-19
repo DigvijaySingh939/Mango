@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace Mango.CouponAPI.Migrations;
+namespace Mango.ShoppingCartAPI.Migrations;
 
 /// <inheritdoc />
 public partial class _20261215162435_AddCouponToDb : Migration

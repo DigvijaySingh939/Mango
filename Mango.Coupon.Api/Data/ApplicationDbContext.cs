@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Mango.CouponAPI.Models;
+using Mango.ShoppingCartAPI.Models;
 
-namespace Mango.CouponAPI.Data;
+namespace Mango.ShoppingCartAPI.Data;
 
 public class ApplicationDbContext: DbContext
 {

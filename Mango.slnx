@@ -7,5 +7,6 @@
     <Project Path="Mango.Services.AuthAPI/Mango.AuthAPI.csproj" Id="e23b9dca-d3a7-41e2-a18a-a9da0f3878ee" />
     <Project Path="Mango.Services.ProductAPI/Mango.ProductAPI.csproj" Id="38b6ac84-b6ca-4c51-87b0-5a8fd811bd1d" />
     <Project Path="Mango.Services.Shared/Mango.Services.Shared.csproj" />
+    <Project Path="Mango.ShoppingCart/Mango.ShoppingCartAPI.csproj" Id="d7cc555f-090d-46fc-b133-15851476b756" />
   </Folder>
 </Solution>

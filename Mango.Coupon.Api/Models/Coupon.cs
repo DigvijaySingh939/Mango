@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Mango.CouponAPI.Models;
+namespace Mango.ShoppingCartAPI.Models;
 
 public class Coupon
 {

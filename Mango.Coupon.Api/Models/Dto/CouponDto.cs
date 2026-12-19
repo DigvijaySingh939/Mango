@@ -1,4 +1,4 @@
-﻿namespace Mango.CouponAPI.Models.Dto;
+﻿namespace Mango.ShoppingCartAPI.Models.Dto;
 
 public class CouponDto
 {
