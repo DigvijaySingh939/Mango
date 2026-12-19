@@ -2,6 +2,9 @@
   <Folder Name="/Frontend/">
     <Project Path="Mango.Web/Mango.Web.csproj" />
   </Folder>
+  <Folder Name="/Integration/">
+    <Project Path="Mango.MessageBus/Mango.MessageBus.csproj" Id="36ea4569-9684-437e-aa06-5d4a585e9025" />
+  </Folder>
   <Folder Name="/Services/">
     <Project Path="Mango.Coupon.Api/Mango.CouponAPI.csproj" />
     <Project Path="Mango.Services.AuthAPI/Mango.AuthAPI.csproj" Id="e23b9dca-d3a7-41e2-a18a-a9da0f3878ee" />

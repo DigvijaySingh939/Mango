@@ -4,6 +4,7 @@ using Mango.Web.Service.IService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using System.IdentityModel.Tokens.Jwt;
 
 namespace Mango.Web.Controllers
 {
@@ -44,6 +45,21 @@ namespace Mango.Web.Controllers
             }
             return RedirectToAction(nameof(CartIndex));
         }
+
+        [HttpPost]
+        public async Task<IActionResult> EmailCart()
+        {
+            CartDto cart = await LoadCartByLoggedInUser();
+            cart.Email = User.Claims.Where(u => u.Type == "name").FirstOrDefault()?.Value;
+
+            ResponseDto? responseDto = await _cartService.EmailCartAsync(cart);
+            if (responseDto != null && responseDto.IsSuccess)
+            {
+                TempData["success"] = "Email will be processed and sent shortly..";
+            }
+            return RedirectToAction(nameof(CartIndex));
+        }
+
 
         public async Task<IActionResult> UpdateCount(int cartDetailsId, int change, int productId)
         {

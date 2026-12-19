@@ -1,3 +1,4 @@
+using Mango.MessageBus;
 using Mango.Services.Shared.Extensions;
 using Mango.ShoppingCartAPI.Data;
 using Mango.ShoppingCartAPI.Models;
@@ -28,6 +29,7 @@ builder.Services.AddAutoMapper(o =>
 
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICouponService, CouponService>();
+builder.Services.AddScoped<IMessageBus, MessageBus>();
 
 builder.Services.AddHttpClient("Product", u => u.BaseAddress = new Uri(builder.Configuration["ServiceUrls:ProductAPI"]));
 builder.Services.AddHttpClient("Coupon", u => u.BaseAddress = new Uri(builder.Configuration["ServiceUrls:CouponAPI"]));

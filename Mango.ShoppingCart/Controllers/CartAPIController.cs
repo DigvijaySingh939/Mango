@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Mango.MessageBus;
 using Mango.Services.Shared.Models;
 using Mango.ShoppingCartAPI.Data;
 using Mango.ShoppingCartAPI.Models;
@@ -21,14 +22,19 @@ namespace Mango.ShoppingCartAPI.Controllers
 
         private IProductService _productService;
         private ICouponService _couponService;
-    
-        public CartAPIController(ApplicationDbContext context, IMapper mapper, IProductService productService, ICouponService couponService) 
+        private readonly IMessageBus _messageBus;
+        private readonly IConfiguration _configuration;
+
+        public CartAPIController(ApplicationDbContext context, IMapper mapper, IProductService productService
+            , ICouponService couponService, IMessageBus messageBus, IConfiguration configuration) 
         {
             _db = context;
             _mapper = mapper;
             _response = new ResponseDto();
             _productService = productService;
             _couponService = couponService;
+            _messageBus = messageBus;
+            _configuration = configuration;
         }
 
         [HttpGet("GetCart/{userId}", Name = "GetCart")]
@@ -85,7 +91,6 @@ namespace Mango.ShoppingCartAPI.Controllers
             
             return Ok(_response);
         }
-
 
 
         [HttpPost("ApplyCoupon", Name = "ApplyCoupon")]
@@ -202,6 +207,24 @@ namespace Mango.ShoppingCartAPI.Controllers
                     _response.ErrorMessage = "Cart details not found for the user.";
                     return BadRequest(_response);
                 }
+
+                _response.Result = true;
+            }
+            catch (Exception ex)
+            {
+                _response.IsSuccess = false;
+                _response.ErrorMessage = ex.Message;
+            }
+            if (!_response.IsSuccess) return BadRequest(_response);
+            return Ok(_response);
+        }
+
+        [HttpPost("EmailCartRequest", Name = "EmailCartRequest")]
+        public async Task<ActionResult<ResponseDto>> EmailCartRequest([FromBody] CartDto cartDto)
+        {
+            try
+            {
+                await _messageBus.PublishMesage(_configuration.GetValue<string>("TopicAndQueueNames:EmailShoppingCartQueue"), cartDto);
 
                 _response.Result = true;
             }

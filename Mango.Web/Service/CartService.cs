@@ -23,6 +23,17 @@ namespace Mango.Web.Service
                 });
         }
 
+        public async Task<ResponseDto?> EmailCartAsync(CartDto cartDto)
+        {
+            return await _baseService.SendAsync(
+                 new RequestDto
+                 {
+                     ApiType = Utility.SD.ApiType.POST,
+                     Data = cartDto,
+                     Url = SD.ShoppingCartAPIBase + "/api/carts/EmailCartRequest"
+                 });
+        }
+
         public async Task<ResponseDto?> GetCartByUserIdAsync(string userId)
         {
             return await _baseService.SendAsync(
